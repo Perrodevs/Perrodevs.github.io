@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 350" role="img" aria-labelledby="title">
+<title id="title">Diagram of a local model, memory, and tools</title>
+<defs><radialGradient id="a"><stop stop-color="#213d60"/><stop offset="1" stop-color="#141829"/></radialGradient><pattern id="g" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#94adf0" stroke-opacity=".13"/></pattern></defs>
+<rect width="660" height="350" fill="url(#a)"/><rect width="660" height="350" fill="url(#g)"/>
+<g stroke="#749dec" stroke-width="2" fill="none"><path d="M170 175h70m180 0h70M330 108V61m0 181v48"/><path d="M235 169l6 6-6 6m250-12 6 6-6 6M324 284l6 6 6-6" fill="none"/></g>
+<g stroke="#4d6a9e" fill="#181f35"><rect x="46" y="131" width="124" height="88" rx="12"/><rect x="490" y="131" width="124" height="88" rx="12"/><rect x="265" y="18" width="130" height="43" rx="10"/><rect x="265" y="290" width="130" height="43" rx="10"/></g>
+<rect x="241" y="108" width="178" height="134" rx="20" fill="#212d4b" stroke="#96b8ff" stroke-width="2"/>
+<path d="M298 171h16l8-15 13 29 9-14h19" fill="none" stroke="#c9daff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<g fill="#c1d2fa" font-family="monospace" font-weight="700" font-size="15" text-anchor="middle"><text x="109" y="181">MODEL</text><text x="552" y="181">TOOLS</text><text x="330" y="45">PERMISSIONS</text><text x="330" y="317">MEMORY</text><text x="330" y="209">MACBRAIN</text></g>
+</svg>

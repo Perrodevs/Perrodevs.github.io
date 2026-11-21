@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 350" role="img" aria-labelledby="title">
+<title id="title">Concept drawing of a themed interface with sidebar and controls</title>
+<defs><radialGradient id="a"><stop stop-color="#3e2a59"/><stop offset="1" stop-color="#1a1629"/></radialGradient><pattern id="g" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#c5a4ee" stroke-opacity=".13"/></pattern></defs>
+<rect width="660" height="350" fill="url(#a)"/><rect width="660" height="350" fill="url(#g)"/>
+<rect x="92" y="51" width="476" height="247" rx="16" fill="#181427" stroke="#9b7fc2" stroke-width="2"/>
+<path d="M92 96h476M213 96v202" stroke="#695281"/>
+<g fill="#a58bc9"><circle cx="114" cy="74" r="4"/><circle cx="128" cy="74" r="4"/><circle cx="142" cy="74" r="4"/></g>
+<rect x="108" y="114" width="89" height="23" rx="6" fill="#644789"/><path d="M120 126h50m-50 29h62m-62 25h43m-43 25h46" stroke="#b6a2cf" stroke-width="4" stroke-linecap="round"/>
+<g fill="#2d233d" stroke="#654c85"><rect x="236" y="117" width="143" height="145" rx="10"/><rect x="400" y="117" width="143" height="145" rx="10"/></g>
+<path d="M252 146h66m98 0h65" stroke="#d4bff2" stroke-width="5" stroke-linecap="round"/>
+<path d="M253 216h108m56-41h108" stroke="#9876cb" stroke-width="4" stroke-linecap="round"/>
+<rect x="251" y="166" width="36" height="19" rx="10" fill="#a67cde"/><circle cx="277" cy="175.5" r="6.5" fill="#f4eaff"/>
+<circle cx="316" cy="216" r="7" fill="#e2c9ff"/><circle cx="498" cy="175" r="7" fill="#e2c9ff"/>
+<rect x="416" y="199" width="109" height="36" rx="6" fill="#51386d"/><path d="M429 217h57m19-3 5 5 5-5" fill="none" stroke="#cdb7ea" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

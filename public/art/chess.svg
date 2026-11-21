@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 690 510" role="img" aria-labelledby="title">
+<title id="title">Original pixel-art knight over a chessboard</title>
+<defs>
+<radialGradient id="halo"><stop stop-color="#58419c" stop-opacity=".83"/><stop offset="1" stop-color="#171731" stop-opacity="0"/></radialGradient>
+<linearGradient id="piece" x2=".85" y2="1"><stop stop-color="#e9ddff"/><stop offset=".5" stop-color="#b29afa"/><stop offset="1" stop-color="#6c70dd"/></linearGradient>
+<linearGradient id="edge" x2="1" y2="1"><stop stop-color="#8191eb"/><stop offset="1" stop-color="#302b56"/></linearGradient>
+<pattern id="tile" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M0 0h40v40H0zm40 40h40v40H40z" fill="#8167c2" fill-opacity=".48"/><path d="M0 0H80V80H0Z M40 0v80M0 40h80" fill="none" stroke="#957fd9" stroke-opacity=".44"/></pattern>
+<pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" stroke="#9895d7" stroke-opacity=".14" fill="none"/></pattern>
+<filter id="blur"><feGaussianBlur stdDeviation="13"/></filter>
+</defs>
+<rect width="690" height="510" fill="url(#grid)"/>
+<ellipse cx="385" cy="230" rx="302" ry="246" fill="url(#halo)"/>
+<path d="M70 99h72V66h78m299 0h69v40h47m-37 185h39v-39M98 253h43v-37m445-53h46m-532-9h42" fill="none" stroke="#ad97ff" stroke-opacity=".42"/>
+<g fill="#bbaaff"><circle cx="70" cy="99" r="3"/><circle cx="220" cy="66" r="3"/><circle cx="519" cy="66" r="3"/><circle cx="635" cy="106" r="3"/><circle cx="637" cy="251" r="3"/></g>
+<g transform="translate(358 368) matrix(.74 .32 -.88 .28 0 0) translate(-160 -160)">
+  <rect width="320" height="320" rx="5" y="30" fill="#171527" stroke="#4e4775" stroke-width="3"/>
+  <rect width="320" height="320" rx="5" fill="#272142"/>
+  <rect width="320" height="320" rx="5" fill="url(#tile)" stroke="url(#edge)" stroke-width="3"/>
+  <path d="M120 120h80v80h-80z" fill="#b8a0ff" fill-opacity=".18" stroke="#bda5ff" stroke-width="4"/>
+</g>
+<ellipse cx="371" cy="357" rx="113" ry="24" fill="#050610" opacity=".73" filter="url(#blur)"/>
+<g transform="translate(246 64) scale(1.35)" shape-rendering="crispEdges">
+<path d="M70 12h18v14h34v12h22v22h14v101h14v31H17v-29h14v-21h16v-23h20v-17H39v13H14v-13H3V75h15V60h15V47h16V28h21z" fill="#100f28" stroke="#151326" stroke-width="10"/>
+<path d="M70 12h18v14h34v12h22v22h14v101h14v25H17v-23h14v-21h16v-23h20v-17H39v13H14v-13H3V75h15V60h15V47h16V28h21z" fill="url(#piece)"/>
+<path d="M72 46h32v12h25v19h12v80h-23v-54h-12V80H92V64H72zM45 143h45v-19h16v36H31v-17zM29 85h27v9H43v10H16V92h13z" fill="#715bb8"/>
+<path d="M69 56h19v16H69z" fill="#1b1533"/><path d="M69 56h7v7h-7zM72 13h7v16h-7zM19 77h11v9H19z" fill="#faf0ff"/>
+<path d="M17 163h155v10H17z" fill="#cdbbff"/><path d="M17 183h155v9H17z" fill="#49448f"/>
+</g>
+<g fill="#b2a4ff" opacity=".8"><path d="M191 159h9v9h-9zm-25 49h5v5h-5zm396-76h8v8h-8zm8 106h5v5h-5zm-62 39h8v8h-8zm-312 30h5v5h-5z"/><path d="M585 197h17m-8-8v16M131 330h14m-7-7v14" fill="none" stroke="#c4b6ff"/></g>
+</svg>
