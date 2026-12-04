@@ -1,35 +1,65 @@
 {
-  "exclude": ["Perrodevs", "Perrodevs.github.io", ".github"],
-  "featured": ["devpulse", "retromusic"],
+  "exclude": [
+    "Perrodevs",
+    "Perrodevs.github.io",
+    ".github"
+  ],
+  "featured": [
+    "devpulse",
+    "retromusic"
+  ],
   "projects": {
     "retromusic": {
-      "category": "games",
-      "technologies": ["devkitARM", "libctru", "Citro2D", "NDSP"],
+      "category": "multimedia",
+      "technologies": [
+        "devkitARM",
+        "libctru",
+        "Citro2D",
+        "NDSP"
+      ],
       "image": "assets/release/promo.jpg"
     },
     "3ds-chess": {
       "category": "games",
-      "technologies": ["devkitARM", "Citro2D"],
+      "technologies": [
+        "devkitARM",
+        "Citro2D"
+      ],
       "localImage": "board"
     },
     "PolloUILib": {
       "category": "tools",
-      "technologies": ["Luau", "Roblox"],
+      "technologies": [
+        "Luau",
+        "Roblox"
+      ],
       "localImage": "ui-docs"
     },
     "devpulse": {
       "category": "tools",
-      "technologies": ["Tauri", "React", "Rust"],
+      "technologies": [
+        "Tauri",
+        "React",
+        "Rust"
+      ],
       "localImage": "devpulse"
     },
     "MacBrain": {
       "category": "ai",
-      "technologies": ["SQLite", "LM Studio"],
+      "technologies": [
+        "SQLite",
+        "LM Studio"
+      ],
       "localImage": "brain-docs"
     },
     "Continuum": {
       "category": "ai",
-      "technologies": ["Rust", "Tauri", "React", "SQLite"],
+      "technologies": [
+        "Rust",
+        "Tauri",
+        "React",
+        "SQLite"
+      ],
       "localImage": "continuum"
     }
   }

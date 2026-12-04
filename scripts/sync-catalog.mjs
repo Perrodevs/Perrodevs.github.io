@@ -32,13 +32,7 @@ async function sync() {
       const [release] = (
         await api('/repos/' + r.full_name + '/releases?per_page=1')
       ).filter((x) => !x.draft)
-      const technologies = [
-        ...new Set(
-          [r.language, ...(spec.technologies || []), ...r.topics].filter(
-            Boolean,
-          ),
-        ),
-      ]
+      const technologies = [...new Set([r.language, ...(spec.technologies || [])].filter(Boolean))]
       const raw =
         'https://raw.githubusercontent.com/' +
         r.full_name +

@@ -285,6 +285,8 @@ function Challenge({ locale }: { locale: Locale }) {
   )
 }
 
+const toolIcons: Record<string,string> = {"Rust": "rust", "TypeScript": "typescript", "Python": "python", "C++17": "cplusplus", "Luau": "luau", "Tauri": "tauri", "React": "react", "SQLite": "sqlite", "Git": "git", "Vite": "vitejs", "GitHub Actions": "githubactions"}
+
 function About({ locale }: { locale: Locale }) {
   const es = locale === 'es'
   const stack = [
@@ -317,7 +319,7 @@ function About({ locale }: { locale: Locale }) {
         {stack.map(([group, value]) => (
           <div key={group}>
             <dt>{group}</dt>
-            <dd>{value}</dd>
+            <dd>{value.split(', ').map(tool => <span className="tool-name" key={tool}>{toolIcons[tool] && <img src={'/icons/'+toolIcons[tool]+'.svg'} width="16" height="16" loading="lazy" alt="" />}{tool}</span>)}</dd>
           </div>
         ))}
       </dl>

@@ -8,6 +8,7 @@ export function Catalog({ locale }: { locale: Locale }) {
     [tech, setTech] = useState(''),
     [state, setState] = useState('')
   const labels: Record<string, string> = {
+    multimedia: es ? 'Aplicación multimedia' : 'Multimedia app',
     games: es ? 'Videojuegos' : 'Games',
     ai: es ? 'IA local' : 'Local AI',
     tools: es ? 'Herramientas' : 'Tools',
@@ -33,7 +34,7 @@ export function Catalog({ locale }: { locale: Locale }) {
       <label>
         {label}
         <select value={selected} onChange={(e) => change(e.target.value)}>
-          <option value="">{es ? 'Todas las opciones' : 'All options'}</option>
+          <option value="">{es ? 'Todas' : 'All'}</option>
           {[...new Set(values)].sort().map((v) => (
             <option key={v} value={v}>
               {labels[v] || v}
@@ -101,7 +102,7 @@ export function Catalog({ locale }: { locale: Locale }) {
                     : p.description)}
               </p>
               <p className="catalog-data">
-                {p.language} · ★ {p.stars} ·{' '}
+                ★ {p.stars} ·{' '}
                 {p.license && p.license !== 'NOASSERTION'
                   ? p.license
                   : es
@@ -117,9 +118,9 @@ export function Catalog({ locale }: { locale: Locale }) {
                     {es ? 'Ficha técnica' : 'Case study'}
                   </a>
                 )}
-                {p.releaseUrl && <a href={p.releaseUrl}>{p.release}</a>}
-                {p.download && (
-                  <a href={p.releaseUrl}>{es ? 'Descargas' : 'Downloads'}</a>
+                
+                {p.releaseUrl && (
+                  <a href={p.releaseUrl}>{p.download ? (es ? 'Descargas' : 'Downloads') : p.release}</a>
                 )}
               </div>
             </article>
