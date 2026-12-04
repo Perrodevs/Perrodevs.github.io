@@ -394,6 +394,7 @@ function Detail({ project, locale }: { project: Project; locale: Locale }) {
 }
 
 export function Site({ locale, slug, notFound }: Page) {
+  const [showRoom, setShowRoom] = useState(false)
   const es = locale === 'es',
     text = copy[locale],
     project = projects.find((p) => p.slug === slug)
@@ -480,7 +481,8 @@ export function Site({ locale, slug, notFound }: Page) {
                   </a>
                 </div>
               </div>
-              <div className="artwork" aria-hidden="true">
+              <div className="artwork">
+                {showRoom ? <iframe title="Rincón nocturno · Codédex" src="https://giphy.com/embed/VeaRi8IUAw7xmnIv0O" /> : (
                 <img
                   src="/art/midnight.svg"
                   width="960"
@@ -488,6 +490,8 @@ export function Site({ locale, slug, notFound }: Page) {
                   alt=""
                   fetchPriority="high"
                 />
+                )}
+                <button className="room-toggle" type="button" aria-pressed={showRoom} onClick={()=>setShowRoom(!showRoom)}>{showRoom ? (es?'Volver a la ilustración':'Back to illustration') : (es?'Ver Rincón nocturno':'Play Night Corner')} · Codédex</button>
               </div>
             </section>
             <Catalog locale={locale} />

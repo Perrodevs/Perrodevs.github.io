@@ -1001,3 +1001,5 @@ h2 {
     width: 100%;
   }
 }
+.artwork iframe{width:100%;aspect-ratio:320/182;border:0;background:#17131f}
+.room-toggle{justify-self:end;background:transparent;color:var(--text);border:0;padding:.7rem .2rem;cursor:pointer;text-decoration:underline;text-underline-offset:.2em}
