@@ -12,7 +12,7 @@ const routes = pages.map(({ locale, project }) => pagePath(locale, project?.slug
 
 for (const { locale, project } of pages) {
   const path = pagePath(locale, project?.slug)
-  const title = project ? `${project.name} · PolloDEV` : `PolloDEV · ${copy[locale].role}`
+  const title = project ? `${project.name} · poshoDEV` : `poshoDEV · ${copy[locale].role}`
   const description = project ? project.summary[locale] : copy[locale].subtitle
   const url = origin + path
   const localized = locales.map((language) =>
@@ -22,7 +22,7 @@ for (const { locale, project } of pages) {
     ${localized}
     <link rel="alternate" hreflang="x-default" href="${origin + pagePath('es', project?.slug)}">
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="PolloDEV">
+    <meta property="og:site_name" content="poshoDEV">
     <meta property="og:title" content="${escapeHtml(title)}">
     <meta property="og:description" content="${escapeHtml(description)}">
     <meta property="og:url" content="${url}">
@@ -30,20 +30,20 @@ for (const { locale, project } of pages) {
     <meta property="og:image" content="${origin}/art/social.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="PolloDEV">
+    <meta property="og:image:alt" content="poshoDEV">
     <meta name="twitter:card" content="summary_large_image">`
   const markup = renderToString(createElement(Site, { locale, slug: project?.slug }))
   await mkdir('dist' + path, { recursive: true })
   await writeFile('dist' + path + 'index.html', template
     .replace('lang="es"', `lang="${locale}"`)
-    .replace('<title>PolloDEV</title>', `<title>${escapeHtml(title)}</title>`)
+    .replace('<title>poshoDEV</title>', `<title>${escapeHtml(title)}</title>`)
     .replace('<!-- page-metadata -->', () => metadata)
     .replace('<div id="root"></div>', () => `<div id="root" data-locale="${locale}">${markup}</div>`))
 }
 
 const notFound = renderToString(createElement(Site, { locale: 'es', notFound: true }))
 await writeFile('dist/404.html', template
-  .replace('<title>PolloDEV</title>', '<title>Página no encontrada · PolloDEV</title>')
+  .replace('<title>poshoDEV</title>', '<title>Página no encontrada · poshoDEV</title>')
   .replace('<!-- page-metadata -->', '<meta name="robots" content="noindex">')
   .replace('<div id="root"></div>', () => `<div id="root" data-locale="es">${notFound}</div>`))
 await writeFile('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
