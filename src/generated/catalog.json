@@ -45,6 +45,48 @@
     "featured": true
   },
   {
+    "name": "diskscope",
+    "description": "",
+    "url": "https://github.com/Perrodevs/diskscope",
+    "language": "",
+    "technologies": [
+      "Swift Package Manager",
+      "SQLite"
+    ],
+    "category": "tools",
+    "stars": 0,
+    "updated": "2026-12-05T05:57:57Z",
+    "state": "beta",
+    "release": "v1.0.0-beta.1",
+    "releaseUrl": "https://github.com/Perrodevs/diskscope/releases/tag/v1.0.0-beta.1",
+    "download": "https://github.com/Perrodevs/diskscope/releases/download/v1.0.0-beta.1/DiskScope-1.0.0-beta.1-arm64.dmg",
+    "license": "MIT",
+    "image": "https://raw.githubusercontent.com/Perrodevs/diskscope/main/docs/images/explorer.png",
+    "featured": false
+  },
+  {
+    "name": "flyscope",
+    "description": "FlyScope · An interactive atlas of the fruit fly brain. Day 03 / 30 by poshoDEV.",
+    "url": "https://github.com/Perrodevs/flyscope",
+    "language": "TypeScript",
+    "technologies": [
+      "TypeScript",
+      "React",
+      "Three.js",
+      "Vite"
+    ],
+    "category": "software",
+    "stars": 0,
+    "updated": "2026-12-04T20:40:03Z",
+    "state": "beta",
+    "release": "v1.0.0-beta.1",
+    "releaseUrl": "https://github.com/Perrodevs/flyscope/releases/tag/v1.0.0-beta.1",
+    "download": "https://github.com/Perrodevs/flyscope/releases/download/v1.0.0-beta.1/FlyScope-v1.0.0-beta.1-site.zip",
+    "license": "MIT",
+    "image": "https://raw.githubusercontent.com/Perrodevs/flyscope/main/docs/screenshots/overview.png",
+    "featured": false
+  },
+  {
     "name": "MacBrain",
     "description": "Local AI agent for macOS with persistent memory, secure tool execution, coding capabilities, voice, vision and multi-provider LLM support.",
     "url": "https://github.com/Perrodevs/MacBrain",

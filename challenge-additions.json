@@ -1,0 +1,14 @@
+[
+  {
+    "day": 3,
+    "name": "FlyScope",
+    "published": "2026-12-04",
+    "release": "https://github.com/Perrodevs/flyscope/releases/tag/v1.0.0-beta.1"
+  },
+  {
+    "day": 4,
+    "name": "DiskScope",
+    "published": "2026-12-05",
+    "release": "https://github.com/Perrodevs/diskscope/releases/tag/v1.0.0-beta.1"
+  }
+]

@@ -61,6 +61,23 @@
         "SQLite"
       ],
       "localImage": "continuum"
+    },
+    "flyscope": {
+      "category": "software",
+      "technologies": [
+        "React",
+        "Three.js",
+        "Vite"
+      ],
+      "image": "docs/screenshots/overview.png"
+    },
+    "diskscope": {
+      "category": "tools",
+      "technologies": [
+        "Swift Package Manager",
+        "SQLite"
+      ],
+      "image": "docs/images/explorer.png"
     }
   }
 }

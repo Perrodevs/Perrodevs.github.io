@@ -229,7 +229,7 @@ function Challenge({ locale }: { locale: Locale }) {
           </strong>
           <span>
             {es ? 'completados' : 'completed'} ·{' '}
-            {Math.round((releases.length / challenge.total) * 1000) / 10}%
+            {Number(((releases.length / challenge.total) * 100).toFixed(2))}% · {challenge.total - releases.length} {es ? "pendientes" : "pending"}
           </span>
         </div>
         <ol className="days">
