@@ -537,6 +537,10 @@ h2 {
   border-radius: 3px;
   font: 500 0.78rem var(--mono);
 }
+.days li[aria-current="step"] > span {
+  border: 1px dashed var(--accent);
+  color: var(--accent);
+}
 .days a {
   background: #28293a;
   border-color: #676c94;

@@ -45,6 +45,120 @@
     "featured": true
   },
   {
+    "name": "ferrublox",
+    "description": "A lightweight native Roblox bootstrapper and companion for macOS, powered by Rust and SwiftUI.",
+    "url": "https://github.com/Perrodevs/ferrublox",
+    "language": "Swift",
+    "technologies": [
+      "Swift"
+    ],
+    "category": "software",
+    "stars": 0,
+    "updated": "2026-12-10T03:37:41Z",
+    "state": "beta",
+    "release": "v1.0.0-beta.1",
+    "releaseUrl": "https://github.com/Perrodevs/ferrublox/releases/tag/v1.0.0-beta.1",
+    "download": "https://github.com/Perrodevs/ferrublox/releases/download/v1.0.0-beta.1/FerruBlox-1.0.0-beta.1-arm64.dmg",
+    "license": "MIT",
+    "image": "https://raw.githubusercontent.com/Perrodevs/ferrublox/main/assets/screenshots/general.jpg",
+    "featured": false
+  },
+  {
+    "name": "netrevive",
+    "description": "Lightweight PowerShell tool to diagnose and recover disappearing Wi-Fi adapters on ASUS TUF Gaming laptops and Windows 11. Works offline.",
+    "url": "https://github.com/Perrodevs/netrevive",
+    "language": "PowerShell",
+    "technologies": [
+      "PowerShell"
+    ],
+    "category": "software",
+    "stars": 0,
+    "updated": "2026-12-09T18:39:17Z",
+    "state": "beta",
+    "release": "v1.0.0-beta.1",
+    "releaseUrl": "https://github.com/Perrodevs/netrevive/releases/tag/v1.0.0-beta.1",
+    "download": "https://github.com/Perrodevs/netrevive/releases/download/v1.0.0-beta.1/NetRevive-portable.zip",
+    "license": "MIT",
+    "image": "",
+    "featured": false
+  },
+  {
+    "name": "atomlab",
+    "description": "DAY 08 / 30 — Interactive periodic table and 3D atomic lab",
+    "url": "https://github.com/Perrodevs/atomlab",
+    "language": "TypeScript",
+    "technologies": [
+      "TypeScript"
+    ],
+    "category": "software",
+    "stars": 0,
+    "updated": "2026-12-07T23:57:36Z",
+    "state": "release",
+    "release": "v1.0.0",
+    "releaseUrl": "https://github.com/Perrodevs/atomlab/releases/tag/v1.0.0",
+    "download": "https://github.com/Perrodevs/atomlab/releases/download/v1.0.0/AtomLab-v1.0.0-web.zip",
+    "license": "MIT",
+    "image": "https://raw.githubusercontent.com/Perrodevs/atomlab/main/docs/atomlab.png",
+    "featured": false
+  },
+  {
+    "name": "gravitylab",
+    "description": "DAY 07 / 30 · Laboratorio interactivo de gravedad y mecánica orbital",
+    "url": "https://github.com/Perrodevs/gravitylab",
+    "language": "TypeScript",
+    "technologies": [
+      "TypeScript"
+    ],
+    "category": "software",
+    "stars": 0,
+    "updated": "2026-12-07T23:29:04Z",
+    "state": "release",
+    "release": "v1.0.0",
+    "releaseUrl": "https://github.com/Perrodevs/gravitylab/releases/tag/v1.0.0",
+    "download": "https://github.com/Perrodevs/gravitylab/releases/download/v1.0.0/gravitylab-v1.0.0-web.zip",
+    "license": "MIT",
+    "image": "https://raw.githubusercontent.com/Perrodevs/gravitylab/main/docs/gravitylab.png",
+    "featured": false
+  },
+  {
+    "name": "pixelcat",
+    "description": "Una mascota virtual pixel art para cuidar en tu navegador.",
+    "url": "https://github.com/Perrodevs/pixelcat",
+    "language": "TypeScript",
+    "technologies": [
+      "TypeScript"
+    ],
+    "category": "software",
+    "stars": 0,
+    "updated": "2026-12-07T23:14:47Z",
+    "state": "release",
+    "release": "v1.0.0",
+    "releaseUrl": "https://github.com/Perrodevs/pixelcat/releases/tag/v1.0.0",
+    "download": "https://github.com/Perrodevs/pixelcat/releases/download/v1.0.0/pixelcat-v1.0.0-source.zip",
+    "license": "MIT",
+    "image": "https://raw.githubusercontent.com/Perrodevs/pixelcat/main/docs/pixelcat.png",
+    "featured": false
+  },
+  {
+    "name": "pino-orbital",
+    "description": "",
+    "url": "https://github.com/Perrodevs/pino-orbital",
+    "language": "HTML",
+    "technologies": [
+      "HTML"
+    ],
+    "category": "software",
+    "stars": 0,
+    "updated": "2026-12-06T00:11:33Z",
+    "state": "source",
+    "release": "",
+    "releaseUrl": "",
+    "download": "",
+    "license": "",
+    "image": "",
+    "featured": false
+  },
+  {
     "name": "diskscope",
     "description": "",
     "url": "https://github.com/Perrodevs/diskscope",

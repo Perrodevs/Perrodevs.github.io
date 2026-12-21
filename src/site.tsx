@@ -203,6 +203,7 @@ function Challenge({ locale }: { locale: Locale }) {
   const latest = [...releases].sort(
     (a, b) => b.published.localeCompare(a.published) || b.day - a.day,
   )[0]
+  const workingOnNext = releases.length === 10 && !releases.some(entry => entry.day === 11)
   const byDay = new Map(releases.map((entry) => [entry.day, entry]))
   return (
     <section id="challenge" className="frame section split" data-reveal>
@@ -242,11 +243,13 @@ function Challenge({ locale }: { locale: Locale }) {
               ' · ' +
               (entry
                 ? entry.name + (es ? ' · Completado' : ' · Completed')
-                : es
+                : workingOnNext && day === 11
+                  ? (es ? 'En desarrollo' : 'In development')
+                  : es
                   ? 'Pendiente'
                   : 'Pending')
             return (
-              <li key={day} title={label}>
+              <li key={day} title={label} aria-current={workingOnNext && day === 11 ? "step" : undefined}>
                 {entry ? (
                   <a href={entry.release} aria-label={label}>
                     {String(day).padStart(2, '0')}
@@ -263,6 +266,13 @@ function Challenge({ locale }: { locale: Locale }) {
             )
           })}
         </ol>
+        {workingOnNext && (
+          <p className="section-intro">
+            {es
+              ? 'Día 11 · En desarrollo. Del 10 al 20 de diciembre seguí trabajando en el mismo proyecto.'
+              : 'Day 11 · In development. I spent December 10–20 working on the same project.'}
+          </p>
+        )}
         <ul className="release-list">
           {releases.map((entry) => (
             <li key={entry.day}>
@@ -273,7 +283,9 @@ function Challenge({ locale }: { locale: Locale }) {
                 {entry.name} <Arrow diagonal />
               </a>
               <time dateTime={entry.published}>{entry.published}</time>
-              <a href={entry.release}>{es ? 'Publicación' : 'Release'}</a>
+              {entry.name === 'Pino orbital' ? (
+                <a href="https://perrodevs.github.io/pino-orbital/">Demo</a>
+              ) : <a href={entry.release}>{es ? 'Publicación' : 'Release'}</a>}
               {entry === latest && (
                 <small>{es ? 'Última publicación' : 'Latest release'}</small>
               )}

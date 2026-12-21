@@ -24,6 +24,42 @@
       "name": "DiskScope",
       "published": "2026-12-05",
       "release": "https://github.com/Perrodevs/diskscope/releases/tag/v1.0.0-beta.1"
+    },
+    {
+      "day": 5,
+      "name": "Pino orbital",
+      "published": "2026-12-05",
+      "release": "https://github.com/Perrodevs/pino-orbital"
+    },
+    {
+      "day": 6,
+      "name": "PixelCat",
+      "published": "2026-12-07",
+      "release": "https://github.com/Perrodevs/pixelcat/releases/tag/v1.0.0"
+    },
+    {
+      "day": 7,
+      "name": "GravityLab",
+      "published": "2026-12-07",
+      "release": "https://github.com/Perrodevs/gravitylab/releases/tag/v1.0.0"
+    },
+    {
+      "day": 8,
+      "name": "AtomLab",
+      "published": "2026-12-07",
+      "release": "https://github.com/Perrodevs/atomlab/releases/tag/v1.0.0"
+    },
+    {
+      "day": 9,
+      "name": "FerruBlox",
+      "published": "2026-12-09",
+      "release": "https://github.com/Perrodevs/ferrublox/releases/tag/v1.0.0-beta.1"
+    },
+    {
+      "day": 10,
+      "name": "NetRevive",
+      "published": "2026-12-09",
+      "release": "https://github.com/Perrodevs/netrevive/releases/tag/v1.0.0-beta.1"
     }
   ]
 }

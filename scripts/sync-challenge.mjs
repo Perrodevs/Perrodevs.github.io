@@ -13,9 +13,10 @@ function validate(data) {
       project.day > 30 ||
       days.has(project.day) ||
       !project.name?.trim() ||
+      (project.release !== 'https://github.com/Perrodevs/pino-orbital' &&
       !/^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/releases\/tag\/[\w./-]+$/.test(
         project.release,
-      ) ||
+      )) ||
       !/^\d{4}-\d\d-\d\d$/.test(project.published)
     )
       throw new Error('Invalid challenge project')
