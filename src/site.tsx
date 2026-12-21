@@ -222,6 +222,12 @@ function Challenge({ locale }: { locale: Locale }) {
             ? 'Un experimento para construir, aprender y publicar.'
             : 'An experiment in building, learning, and shipping.'}
         </p>
+        <p className="section-intro">
+          <strong>Continuum Agent</strong>
+          {es
+            ? ' · Desde el día 1 del reto he trabajado en este agente en paralelo con los demás proyectos, incluidos los días sin publicaciones. Sigo desarrollándolo al 20 de diciembre.'
+            : ' · I’ve worked on this agent alongside the other projects since day one, including days without a release. Development is ongoing as of December 20.'}
+        </p>
       </div>
       <div className="challenge-data">
         <div className="meter-label">
@@ -269,8 +275,8 @@ function Challenge({ locale }: { locale: Locale }) {
         {workingOnNext && (
           <p className="section-intro">
             {es
-              ? 'Día 11 · En desarrollo. Del 10 al 20 de diciembre seguí trabajando en el mismo proyecto.'
-              : 'Day 11 · In development. I spent December 10–20 working on the same project.'}
+              ? 'Día 11 · En desarrollo.'
+              : 'Day 11 · In development.'}
           </p>
         )}
         <ul className="release-list">
