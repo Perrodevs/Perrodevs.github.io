@@ -6,7 +6,7 @@
     "check": "tsc --noEmit",
     "build": "npm run check && vite build && vite build --ssr src/site.tsx --outDir .prerender && node scripts/prerender.mjs",
     "preview": "vite preview",
-    "prebuild": "node scripts/sync-challenge.mjs && node scripts/sync-catalog.mjs",
+    "prebuild": "node scripts/sync-challenge.mjs && node scripts/sync-catalog.mjs && node scripts/sync-activity.mjs",
     "sync:challenge": "node scripts/sync-challenge.mjs",
     "sync:catalog": "node scripts/sync-catalog.mjs"
   },

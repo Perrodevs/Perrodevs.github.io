@@ -1,0 +1,271 @@
+.duel {
+  --hot: #ff688b;
+  --cold: #76f5ff;
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  width: 100vw;
+  height: 100dvh;
+  max-height: none;
+  max-width: none;
+  background: radial-gradient(ellipse at center, #442561d9, #0e0822f5);
+  color: #fff8e7;
+  overscroll-behavior: contain;
+}
+.duel::backdrop {
+  background: #0e082340;
+}
+.duel[open] {
+  display: grid;
+  place-items: center;
+}
+.duel.level2 {
+  --hot: #ff9c44;
+}
+.duel.level3 {
+  --hot: #ff3266;
+}
+.cabinet {
+  width: min(94vw, 88dvh, 860px);
+  padding: clamp(10px, 2vh, 23px);
+  border: 3px solid #c5a7ff;
+  outline: 5px solid #120c25;
+  border-radius: 10px;
+  background: #211736;
+  box-shadow:
+    inset 0 0 0 4px #483062,
+    8px 10px #100a20;
+}
+.boss-top,
+.boss-bottom {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.boss-top div {
+  margin-right: auto;
+}
+.boss-top h2,
+.brief h3 {
+  font:
+    700 clamp(21px, 4.6vmin, 41px)/1 Pixel,
+    monospace;
+  letter-spacing: -0.045em;
+  margin: 4px 0;
+}
+.boss-top small {
+  font: 700 clamp(10px, 1.6vmin, 14px) var(--mono);
+  color: var(--hot);
+}
+.os .duel button {
+  font:
+    700 clamp(14px, 2.4vmin, 20px) Pixel,
+    monospace;
+  color: white;
+  border: 2px solid #bea3fb;
+  border-radius: 4px;
+  background: #443059;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 5px 10px;
+  box-shadow: 0 3px #100a20;
+}
+.os .duel button:enabled:hover {
+  background: #735499;
+}
+.os .duel button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.hp {
+  height: 16px;
+  background: #100b21;
+  margin: 12px 0;
+  border: 2px solid #140a26;
+}
+.hp i {
+  display: block;
+  height: 100%;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--hot) 0 calc(100% / 24 - 2px),
+    #241637 0 calc(100% / 24)
+  );
+  box-shadow: inset 0 3px #fff4;
+}
+.arena {
+  position: relative;
+  isolation: isolate;
+  background: radial-gradient(
+    ellipse at 50% 25%,
+    #763572,
+    #261848 50%,
+    #151133
+  );
+  border: 2px solid #765097;
+}
+.arena:before,
+.arena:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(1.6px 1.6px at 23% 12%, #ffffffab 80%, transparent) 0 0/97px
+      77px,
+    radial-gradient(1px 1px at 82% 45%, #ffd898 80%, transparent) 0 0/71px 115px;
+}
+.arena:after {
+  top: 68%;
+  background:
+    linear-gradient(#c488ff40 1px, transparent 1px),
+    linear-gradient(90deg, #c488ff40 1px, transparent 1px);
+  background-size: 8% 22%;
+  transform: perspective(150px) rotateX(28deg) scale(0.84);
+  border-top: 2px solid #b599ed;
+}
+.arena canvas {
+  display: block;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 5/4;
+  touch-action: none;
+  image-rendering: pixelated;
+  cursor: crosshair;
+}
+.mega {
+  position: absolute;
+  width: 33%;
+  left: 50%;
+  margin-left: -16.5%;
+  top: 1%;
+  filter: drop-shadow(0 0 16px #ffb34277);
+  pointer-events: none;
+}
+.mega img {
+  width: 100%;
+  image-rendering: pixelated;
+}
+.mega i,
+.mega b {
+  position: absolute;
+  top: 36%;
+  width: 12%;
+  height: 5%;
+  background: #391934;
+  left: 42%;
+  transform: rotate(20deg);
+}
+.mega b {
+  left: 64%;
+  transform: rotate(-20deg);
+}
+.intro .mega :is(i, b),
+.victory .mega :is(i, b) {
+  display: none;
+}
+.mega.struck {
+  filter: brightness(1.28) drop-shadow(0 0 16px var(--hot));
+}
+.brief {
+  position: absolute;
+  left: 50%;
+  top: 60%;
+  transform: translate(-50%, -50%);
+  width: min(93%, 470px);
+  background: #1b112ff5;
+  text-align: center;
+  padding: clamp(10px, 2vmin, 20px);
+  border: 2px solid #d2b1ff;
+  box-shadow: 5px 5px #130c23;
+  border-radius: 6px;
+}
+.brief h3 {
+  color: #ffda75;
+  font-size: clamp(22px, 4vmin, 35px);
+}
+.brief p {
+  font:
+    500 clamp(13px, 2vmin, 17px)/1.35 Geist,
+    sans-serif;
+  margin: 10px auto 14px;
+}
+.os .duel .launch,
+.os .boss-bottom button:enabled {
+  background: var(--cold);
+  color: #221735;
+  border-color: white;
+  margin-right: 8px;
+}
+.os .duel .launch:hover,
+.os .boss-bottom button:enabled:hover {
+  background: #ffe181;
+}
+.boss-bottom {
+  justify-content: space-between;
+  margin-top: 12px;
+}
+.boss-bottom span {
+  color: #ff7296;
+  letter-spacing: 2px;
+  font-size: clamp(20px, 4vmin, 33px);
+}
+.boss-bottom i {
+  color: #54416e;
+  font-style: normal;
+}
+.os:has(.duel) .pet {
+  visibility: hidden;
+  animation-play-state: paused;
+}
+@media (max-height: 560px) {
+  .cabinet {
+    width: min(96vw, 115dvh);
+    padding: 7px;
+  }
+  .arena {
+    height: calc(100dvh - 146px);
+  }
+  .arena canvas {
+    height: 100%;
+  }
+  .hp {
+    margin: 6px 0;
+    height: 10px;
+  }
+  .boss-bottom {
+    margin-top: 5px;
+  }
+  .brief {
+    top: 53%;
+    padding: 7px;
+  }
+  .brief p {
+    margin: 5px 0 8px;
+  }
+  .mega {
+    width: 27%;
+    margin-left: -13.5%;
+  }
+}
+@media (max-width: 480px) and (min-height: 561px) {
+  .arena canvas {
+    height: 54dvh;
+  }
+  .mega {
+    width: 45%;
+    margin-left: -22.5%;
+    top: 4%;
+  }
+  .boss-top {
+    gap: 3px;
+  }
+  .os .duel button {
+    padding: 4px 6px;
+  }
+  .boss-top small {
+    font-size: 9px;
+  }
+}

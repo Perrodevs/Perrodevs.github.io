@@ -1,3 +1,5 @@
+import { About } from './profile'
+import { Desktop } from './desktop'
 import { Catalog } from './catalog'
 import { useEffect, useRef, useState } from 'react'
 import {
@@ -203,8 +205,11 @@ function Challenge({ locale }: { locale: Locale }) {
   const latest = [...releases].sort(
     (a, b) => b.published.localeCompare(a.published) || b.day - a.day,
   )[0]
-  const workingOnNext = releases.length === 10 && !releases.some(entry => entry.day === 11)
+  const nextDay = releases.findIndex((entry, index) => entry.day !== index + 1)
+  const next = nextDay === -1 ? releases.length + 1 : nextDay + 1
+  const [dayPicked, pickDay] = useState(1)
   const byDay = new Map(releases.map((entry) => [entry.day, entry]))
+  const selectedDay = byDay.get(dayPicked)
   return (
     <section id="challenge" className="frame section split" data-reveal>
       <div>
@@ -225,8 +230,8 @@ function Challenge({ locale }: { locale: Locale }) {
         <p className="section-intro">
           <strong>Continuum Agent</strong>
           {es
-            ? ' · Desde el día 1 del reto he trabajado en este agente en paralelo con los demás proyectos, incluidos los días sin publicaciones. Sigo desarrollándolo al 20 de diciembre.'
-            : ' · I’ve worked on this agent alongside the other projects since day one, including days without a release. Development is ongoing as of December 20.'}
+            ? ' · Empecé a construir este agente el primer día del reto y seguí trabajando en él entre publicaciones.'
+            : ' · I started building this agent on day one and kept working on it between releases.'}
         </p>
       </div>
       <div className="challenge-data">
@@ -236,7 +241,8 @@ function Challenge({ locale }: { locale: Locale }) {
           </strong>
           <span>
             {es ? 'completados' : 'completed'} ·{' '}
-            {Number(((releases.length / challenge.total) * 100).toFixed(2))}% · {challenge.total - releases.length} {es ? "pendientes" : "pending"}
+            {Number(((releases.length / challenge.total) * 100).toFixed(2))}% ·{' '}
+            {challenge.total - releases.length} {es ? 'pendientes' : 'pending'}
           </span>
         </div>
         <ol className="days">
@@ -249,36 +255,44 @@ function Challenge({ locale }: { locale: Locale }) {
               ' · ' +
               (entry
                 ? entry.name + (es ? ' · Completado' : ' · Completed')
-                : workingOnNext && day === 11
-                  ? (es ? 'En desarrollo' : 'In development')
+                : day === next
+                  ? es
+                    ? 'Siguiente'
+                    : 'Next'
                   : es
-                  ? 'Pendiente'
-                  : 'Pending')
+                    ? 'Pendiente'
+                    : 'Pending')
             return (
-              <li key={day} title={label} aria-current={workingOnNext && day === 11 ? "step" : undefined}>
-                {entry ? (
-                  <a href={entry.release} aria-label={label}>
-                    {String(day).padStart(2, '0')}
-                  </a>
-                ) : (
-                  <span>
-                    <span aria-hidden="true">
-                      {String(day).padStart(2, '0')}
-                    </span>
-                    <span className="sr-only">{label}</span>
-                  </span>
-                )}
+              <li
+                key={day}
+                title={label}
+                aria-current={day === next ? 'step' : undefined}
+              >
+                <button
+                  aria-label={label}
+                  aria-pressed={dayPicked === day}
+                  onClick={() => pickDay(day)}
+                  className={entry ? 'done' : ''}
+                >
+                  {String(day).padStart(2, '0')}
+                </button>
               </li>
             )
           })}
         </ol>
-        {workingOnNext && (
-          <p className="section-intro">
-            {es
-              ? 'Día 11 · En desarrollo.'
-              : 'Day 11 · In development.'}
-          </p>
-        )}
+        <p aria-live="polite">
+          {es ? 'Día ' : 'Day '}
+          {dayPicked} ·{' '}
+          {selectedDay ? (
+            <a href={selectedDay.release} target="_blank" rel="noreferrer">
+              {selectedDay.name} · {selectedDay.published} ↗
+            </a>
+          ) : es ? (
+            'Sin publicación registrada'
+          ) : (
+            'No release recorded'
+          )}
+        </p>
         <ul className="release-list">
           {releases.map((entry) => (
             <li key={entry.day}>
@@ -291,7 +305,9 @@ function Challenge({ locale }: { locale: Locale }) {
               <time dateTime={entry.published}>{entry.published}</time>
               {entry.name === 'Pino orbital' ? (
                 <a href="https://perrodevs.github.io/pino-orbital/">Demo</a>
-              ) : <a href={entry.release}>{es ? 'Publicación' : 'Release'}</a>}
+              ) : (
+                <a href={entry.release}>{es ? 'Publicación' : 'Release'}</a>
+              )}
               {entry === latest && (
                 <small>{es ? 'Última publicación' : 'Latest release'}</small>
               )}
@@ -299,48 +315,6 @@ function Challenge({ locale }: { locale: Locale }) {
           ))}
         </ul>
       </div>
-    </section>
-  )
-}
-
-const toolIcons: Record<string,string> = {"Rust": "rust", "TypeScript": "typescript", "Python": "python", "C++17": "cplusplus", "Luau": "luau", "Tauri": "tauri", "React": "react", "SQLite": "sqlite", "Git": "git", "Vite": "vitejs", "GitHub Actions": "githubactions"}
-
-function About({ locale }: { locale: Locale }) {
-  const es = locale === 'es'
-  const stack = [
-    [es ? 'Lenguajes' : 'Languages', 'Rust, TypeScript, Python, C++17, Luau'],
-    [es ? 'Aplicaciones' : 'Applications', 'Tauri, React, SQLite'],
-    [es ? 'Modelos locales' : 'Local models', 'LM Studio, Ollama'],
-    [es ? 'Videojuegos' : 'Games', 'devkitARM, libctru, Roblox'],
-    [es ? 'Herramientas' : 'Developer tools', 'Git, Vite, GitHub Actions'],
-  ]
-  return (
-    <section id="about" className="frame section split" data-reveal>
-      <div>
-        <p className="meta">
-          <span className="dash" />
-          {copy[locale].about}
-        </p>
-        <h2>{es ? 'Detrás del código.' : 'Behind the code.'}</h2>
-        <p className="section-intro">
-          {es
-            ? 'Me gusta entender qué pasa por dentro. Por eso escribí un motor de ajedrez para la 3DS y construyo agentes que me dejan revisar cada cambio que proponen.'
-            : 'I like understanding what happens underneath. That led me to write a chess engine for the 3DS and build agents that let me review every change they propose.'}
-        </p>
-        <p className="section-intro">
-          {es
-            ? 'Publico código y herramientas para que otros puedan probarlos, leerlos y construir algo propio.'
-            : 'I publish code and tools so others can try them, read them, and build something of their own.'}
-        </p>
-      </div>
-      <dl className="tech">
-        {stack.map(([group, value]) => (
-          <div key={group}>
-            <dt>{group}</dt>
-            <dd>{value.split(', ').map(tool => <span className="tool-name" key={tool}>{toolIcons[tool] && <img src={'/icons/'+toolIcons[tool]+'.svg'} width="16" height="16" loading="lazy" alt="" />}{tool}</span>)}</dd>
-          </div>
-        ))}
-      </dl>
     </section>
   )
 }
@@ -414,6 +388,10 @@ function Detail({ project, locale }: { project: Project; locale: Locale }) {
 }
 
 export function Site({ locale, slug, notFound }: Page) {
+  const [classic, setClassic] = useState(false)
+  useEffect(() => {
+    setClassic(new URLSearchParams(location.search).has('classic'))
+  }, [])
   const [showRoom, setShowRoom] = useState(false)
   const es = locale === 'es',
     text = copy[locale],
@@ -453,7 +431,18 @@ export function Site({ locale, slug, notFound }: Page) {
       .querySelectorAll('[data-reveal]')
       .forEach((el) => observer.observe(el))
     return () => observer.disconnect()
-  }, [locale, project, text, notFound])
+  }, [locale, project, text, notFound, classic])
+
+  if (!notFound && !project && !classic) {
+    return (
+      <Desktop
+        locale={locale}
+        projects={<Catalog locale={locale} />}
+        about={<About locale={locale} />}
+        challenge={<Challenge locale={locale} />}
+      />
+    )
+  }
 
   return (
     <>
@@ -502,16 +491,35 @@ export function Site({ locale, slug, notFound }: Page) {
                 </div>
               </div>
               <div className="artwork">
-                {showRoom ? <iframe title="Rincón nocturno · Codédex" src="https://giphy.com/embed/VeaRi8IUAw7xmnIv0O" /> : (
-                <img
-                  src="/art/midnight.svg"
-                  width="960"
-                  height="546"
-                  alt=""
-                  fetchPriority="high"
-                />
+                {showRoom ? (
+                  <iframe
+                    title="Rincón nocturno · Codédex"
+                    src="https://giphy.com/embed/VeaRi8IUAw7xmnIv0O"
+                  />
+                ) : (
+                  <img
+                    src="/art/midnight.svg"
+                    width="960"
+                    height="546"
+                    alt=""
+                    fetchPriority="high"
+                  />
                 )}
-                <button className="room-toggle" type="button" aria-pressed={showRoom} onClick={()=>setShowRoom(!showRoom)}>{showRoom ? (es?'Volver a la ilustración':'Back to illustration') : (es?'Ver Rincón nocturno':'Play Night Corner')} · Codédex</button>
+                <button
+                  className="room-toggle"
+                  type="button"
+                  aria-pressed={showRoom}
+                  onClick={() => setShowRoom(!showRoom)}
+                >
+                  {showRoom
+                    ? es
+                      ? 'Volver a la ilustración'
+                      : 'Back to illustration'
+                    : es
+                      ? 'Ver Rincón nocturno'
+                      : 'Play Night Corner'}{' '}
+                  · Codédex
+                </button>
               </div>
             </section>
             <Catalog locale={locale} />

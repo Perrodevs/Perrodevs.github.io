@@ -701,13 +701,6 @@ h2 {
   .mobile-nav:not([hidden]) {
     animation: enter 0.32s ease-out both;
   }
-  @view-transition {
-    navigation: auto;
-  }
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
-    animation-duration: 0.16s;
-  }
 }
 @media (max-width: 850px) {
   .flagship {

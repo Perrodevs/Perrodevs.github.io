@@ -29,10 +29,13 @@ async function sync() {
       )
         continue
       const spec = config.projects[r.name] || {}
-      const [release] = (
-        await api('/repos/' + r.full_name + '/releases?per_page=1')
+      const releases = (
+        await api('/repos/' + r.full_name + '/releases?per_page=8')
       ).filter((x) => !x.draft)
-      const technologies = [...new Set([r.language, ...(spec.technologies || [])].filter(Boolean))]
+      const [release] = releases
+      const technologies = [
+        ...new Set([r.language, ...(spec.technologies || [])].filter(Boolean)),
+      ]
       const raw =
         'https://raw.githubusercontent.com/' +
         r.full_name +
@@ -57,6 +60,12 @@ async function sync() {
       }
       projects.push({
         name: r.name,
+        created: r.created_at.slice(0, 10),
+        versions: releases.map((x) => ({
+          tag: x.tag_name,
+          date: x.published_at.slice(0, 10),
+          url: x.html_url,
+        })),
         description: r.description || '',
         url: r.html_url,
         language: r.language || '',
@@ -86,6 +95,25 @@ async function sync() {
       Number(b.featured) - Number(a.featured) ||
       b.updated.localeCompare(a.updated),
   )
+  try {
+    const events = await api('/users/Perrodevs/events/public?per_page=100')
+    const activity = events
+      .filter((e) =>
+        projects.some((p) => e.repo.name === 'Perrodevs/' + p.name),
+      )
+      .map((e) => ({
+        date: e.created_at.slice(0, 10),
+        type: e.type,
+        repo: e.repo.name.split('/')[1],
+      }))
+    if (activity.length)
+      await writeFile(
+        'src/generated/events.json',
+        JSON.stringify(activity, null, 2) + '\n',
+      )
+  } catch {
+    console.warn('Using cached public events')
+  }
   await writeFile(cache + '.tmp', JSON.stringify(projects, null, 2) + '\n')
   await rename(cache + '.tmp', cache)
   console.log(projects.length + ' public projects synchronized')

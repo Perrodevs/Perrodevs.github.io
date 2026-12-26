@@ -32,7 +32,7 @@ Los textos generales de la portada y los controles están en `src/site.tsx` y `s
 | [MacBrain](https://github.com/Perrodevs/MacBrain) | Captura de la tabla de comandos de la sección «Interfaz» del README. |
 | [PolloUILib](https://github.com/Perrodevs/PolloUILib) | Captura del ejemplo «Crear una ventana» del README. |
 
-La portada utiliza una composición abstracta original en `public/art/fold.webp`. La imagen para compartir es `public/art/social.jpg` de 1200 × 630 px. Su composición editable está en `scripts/social.svg` y referencia el mismo WebP. La fuente Geist se sirve desde `public/fonts/`, junto con su licencia SIL Open Font License 1.1.
+La portada interactiva se edita en `src/desktop.tsx` y `src/desktop.css`. El paisaje de `src/art/` y los íconos PNG se adaptaron de [RetroOS](https://github.com/Perrodevs/RetroOS) con licencia MIT en `public/retro/LICENSE.txt`. Pixelify Sans se sirve localmente con su licencia OFL. Inicio permite volver a la vista clásica con `?classic`. Los enlaces `#projects`, `#about`, `#challenge` y `#terminal` abren sus ventanas directamente. La imagen para compartir es `public/art/social.jpg` de 1200 × 630 px. Su composición editable está en `scripts/social.svg` y referencia el mismo WebP. La fuente Geist se sirve desde `public/fonts/`, junto con su licencia SIL Open Font License 1.1.
 
 ## Actualizar «30 días, 30 proyectos»
 
@@ -58,3 +58,36 @@ GitHub Pages sirve el contenido de `dist/` en [perrodevs.github.io](https://perr
 ## Midnight Coding
 
 El catálogo consulta los repositorios públicos de Perrodevs durante la compilación. GitHub Pages lo vuelve a compilar diariamente. Para refrescarlo en desarrollo ejecuta `npm run sync:catalog`. La última copia válida está en `src/generated/catalog.json`. Las exclusiones, prioridades, capturas y tecnologías verificadas están en `catalog.config.json`. Un repositorio nuevo aparece automáticamente con su lenguaje, temas, licencia y publicación pública disponible. El catálogo y el calendario del reto se administran por separado.
+
+## poshoOS
+
+El botón de encendido abre el diagnóstico, la presentación y el acceso de invitado. El alias es opcional. No crea una cuenta. Inicio reúne las ventanas que declara `src/system.ts`. Los enlaces como `/#room`, `/en/#music` y `/#monitor` abren una ventana sin pasar por el arranque. Arrastra el título a un lado para acoplar una ventana y usa la esquina inferior derecha para cambiar el tamaño.
+
+- El escritorio guarda el alias, ajustes, misiones y récord en `posho-v2` dentro de localStorage. El idioma usa `pollodev-language`. Los archivos de audio y el editor viven en memoria.
+- El catálogo y los eventos recientes provienen de GitHub durante la compilación. El monitor usa las últimas 52 semanas completas de datos disponibles en el calendario público, en bloques de siete días. Se conserva la copia anterior ante fallos de sincronización. RetroHub carga el README público al solicitarlo.
+- El editor usa un iframe sin acceso al origen del escritorio. No es una máquina virtual ni limita el consumo de CPU. Usa únicamente código propio. Las demos se cargan bajo demanda. FlyScope y NEXUS abren su sitio por separado.
+- Pixel FM usa el reproductor y las tres composiciones de la copia local de RetroOS de poshoDEV, bajo la licencia de public/retro/LICENSE.txt. Los controles y la salida de audio están adaptados al escritorio.
+- Las misiones de visitante se consultan en Logros. Hay fondos adicionales al cumplir tres y siete. El protector aparece a los dos minutos de inactividad fuera del arranque y las demos.
+
+### Encuentro secreto
+
+En la terminal, `pio` invoca a Mega Poshito. La nave dispara automáticamente. Usa A/D, las flechas, el mouse o un dedo para apuntar y esquivar. Espacio activa el escudo durante 1.2 segundos y tarda cuatro segundos en recargar desde la activación. P pausa y Esc regresa a la terminal. Al pasar de fase recuperas un corazón, hasta cinco. La victoria añade una insignia extra sin cambiar los requisitos de las siete misiones.
+
+El combate se simula en `src/duel.ts` y se dibuja en `src/boss.tsx`. Ejecuta `node --test tests/duel.test.mjs` con Node 24 para comprobar victoria, derrota y recarga del escudo.
+
+## The Corruption
+
+Inicio abre la campaña, Arcade II, la PC 3D y Pixel Plaza. También funcionan los enlaces directos en español e inglés. El recorrido de la campaña es opcional. Los efectos de corrupción son visuales y se desactivan con `repair`. Los ajustes y las victorias se guardan en este navegador. Se puede jugar sin entrar a la plaza.
+
+El asistente Pío clasifica la intención con un modelo bayesiano pequeño y recupera fragmentos del catálogo con pesos TF-IDF. No descarga un modelo ni envía las preguntas. El simulador ESP32 representa señales, botones y la pantalla de forma visual. No ejecuta firmware. La PC 3D utiliza perspectiva CSS y carga la portada anterior del mismo sitio.
+
+### Pixel Plaza en local
+
+Con Node 24 o posterior, usa `npm run dev -- --host 127.0.0.1` o `npm run preview -- --host 127.0.0.1` después de compilar. Abre dos pestañas en `/#plaza` y pulsa Conectar en ambas. El middleware de Vite comparte la plaza entre clientes del mismo servidor. Los datos de prueba automatizados usan una base separada.
+
+- Las sesiones reciben un alias aleatorio. La presencia indica sesiones conectadas voluntariamente, no visitantes únicos. La coordenada horizontal se actualiza aproximadamente cada segundo. Una sesión sin actividad de red caduca tras 15 segundos.
+- El mural, los mensajes, las cápsulas y los récords enviados se guardan en `~/.local/share/posho-plaza/plaza.sqlite`. Las cápsulas se ocultan a los visitantes hasta la fecha escogida y requieren aprobación. El administrador puede leerlas durante la revisión.
+- Lista los pendientes con `node server/moderate.mjs`. Usa `node server/moderate.mjs approve ID` o `node server/moderate.mjs reject ID` para cada mensaje ficticio o real. El mural se comparte sin revisión previa y el marcador acepta puntuaciones declaradas por el cliente.
+- GitHub Pages solo sirve archivos estáticos. Para una plaza pública haría falta alojar el API y su almacenamiento, adaptar controles de abuso y moderación, y validar las partidas en el servidor para una clasificación competitiva. No expongas el servidor de desarrollo.
+
+Ejecuta `node --test tests/*.test.mjs` para probar los combates y la plaza.
